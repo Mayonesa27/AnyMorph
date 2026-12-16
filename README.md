@@ -32,6 +32,8 @@ motivo cuando uno no está disponible.
 | **Direccional** | Cada pareja indica su nivel, el motor y el aviso de pérdida. |
 | **Contenido real** | Mira la cabecera del archivo: un PNG con extensión JPG se detecta y se explica. |
 | **Imágenes** | PNG, JPEG, WebP, GIF, BMP, TIFF, ICO, AVIF, JP2… y PDF. Corrige la orientación EXIF. |
+| **Audio** | MP3, WAV, FLAC, OGG, Opus, M4A, AAC, WMA, AIFF, AC3, MKA y AMR entre sí, con remuestreo y ajuste de canales. |
+| **Vídeo** | MP4, MKV, AVI, MOV, WebM, FLV, WMV, MPG, MPEG, M4V y 3GP entre sí, sacar el audio, crear GIF animado y GIF a vídeo. |
 | **Documentos** | PDF, DOC, DOCX, ODT, RTF, EPUB, HTML y MD: Word ↔ PDF, tablas, imágenes, libros y más. |
 | **Hojas de cálculo** | XLSX, XLSM, XLS, XLSB y ODS se leen; XLSX, ODS, CSV, TSV, HTML y PDF se generan. |
 | **Datos** | JSON, XML, YAML, TOML, INI, Properties, NDJSON, CSV y TSV entre sí. |
@@ -51,13 +53,14 @@ motivo cuando uno no está disponible.
 | Lenguaje | Python 3.10+ |
 | Interfaz | PyQt6 |
 | Imágenes | Pillow |
+| Audio y vídeo | PyAV 17.0.0 (FFmpeg dentro del ejecutable) |
 | Documentos | python-docx, olefile y Pandoc |
 | Hojas de cálculo | openpyxl, xlrd, pyxlsb y la biblioteca estándar |
 | Datos | Biblioteca estándar y PyYAML |
 | Comprimidos | Biblioteca estándar y py7zr |
 | Presentaciones | python-pptx |
 | Vectorial | svglib, ReportLab y lector propio de EMF y WMF |
-| Programas incluidos | 7-Zip 23.01 y Pandoc 3.14: viajan dentro del ejecutable |
+| Programas incluidos | 7-Zip 23.01, Pandoc 3.14 y PyAV 17.0.0 (con FFmpeg): viajan dentro del ejecutable |
 | Ejecutable | PyInstaller |
 
 ## 📖 Uso
@@ -75,12 +78,12 @@ motivo cuando uno no está disponible.
 La tabla es direccional: que A pase a B no siempre significa que B pase a A. Aquí están
 todas las parejas que la aplicación sabe hacer, agrupadas por familia.
 
-Cada pareja usa una biblioteca de Python que ya va dentro del programa, así que no hay que
-instalar nada. **Con pérdidas** significa que el resultado no conserva todo. **Exportación**
+Cada pareja usa una biblioteca de Python que ya va dentro del programa (en audio y vídeo,
+PyAV con FFmpeg), así que no hay que instalar nada. **Con pérdidas** significa que el resultado no conserva todo. **Exportación**
 significa que el resultado es una vista del original, como una imagen por página. La ventana
 lo avisa antes de convertir.
 
-Resumen: **520 parejas** entre **130 formatos**. 506 funcionan en este equipo sin
+Resumen: **909 parejas** entre **153 formatos**. 895 funcionan en este equipo sin
 instalar nada y unos pocos formatos no tienen ninguna conversión; la tabla dice por qué.
 HEIC, MPO, ZST y TAR.ZST dependen de lo que traiga cada equipo.
 
@@ -120,6 +123,45 @@ HEIC, MPO, ZST y TAR.ZST dependen de lo que traiga cada equipo.
 | `.svg` | `.pdf` | svglib |
 | `.emf` | `.pdf`, `.png` | Lector vectorial propio |
 | `.wmf` | `.pdf`, `.png` | Lector vectorial propio |
+
+### Audio
+
+| Origen | Se convierte a | Motor |
+| --- | --- | --- |
+| `.mp3` | `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.wav` | `.mp3`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.flac` | `.mp3`, `.wav`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.ogg` | `.mp3`, `.wav`, `.flac`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.opus` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.m4a` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.aac` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.wma`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.wma` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.aiff`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.aiff` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.ac3`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.ac3` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.mka`, `.amr` | PyAV (FFmpeg) |
+| `.mka` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.amr` | PyAV (FFmpeg) |
+| `.amr` | `.mp3`, `.wav`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.aac`, `.wma`, `.aiff`, `.ac3`, `.mka` | PyAV (FFmpeg) |
+
+### Vídeo
+
+Cada vídeo se convierte a los demás formatos de vídeo, saca su audio a cualquier
+formato de audio y crea un GIF animado.
+
+| Origen | Vídeo destino | Audio destino | GIF | Motor |
+| --- | --- | --- | --- | --- |
+| `.mp4` | `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.mkv` | `.mp4`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.avi` | `.mp4`, `.mkv`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.mov` | `.mp4`, `.mkv`, `.avi`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.webm` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.flv` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.wmv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.wmv` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.mpg`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.mpg` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpeg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.mpeg` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.m4v`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.m4v` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.3gp` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+| `.3gp` | `.mp4`, `.mkv`, `.avi`, `.mov`, `.webm`, `.flv`, `.wmv`, `.mpg`, `.mpeg`, `.m4v` | todos los formatos de audio | `.gif` | PyAV (FFmpeg) |
+
+Un `.gif` animado se convierte a `.mp4`, `.webm`, `.mkv` o `.mov`, además de las
+conversiones de imagen que ya había. El GIF no lleva audio.
 
 ### Documentos
 
@@ -263,6 +305,9 @@ HEIC, MPO, ZST y TAR.ZST dependen de lo que traiga cada equipo.
 | --- | --- |
 | Unir fotos en un PDF | `png` o `jpg` → `pdf` |
 | Bajar el peso de una imagen | `png` → `webp` |
+| Pasar una canción a MP3 | `wav` → `mp3` |
+| Sacar el audio de un vídeo | `mp4` → `mp3` |
+| Convertir un vídeo a GIF | `mp4` → `gif` |
 | Pasar un Word a PDF | `docx` → `pdf` |
 | Sacar el texto de un PDF | `pdf` → `txt` |
 | Convertir un Excel en CSV | `xlsx` → `csv` |
