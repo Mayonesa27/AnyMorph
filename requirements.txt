@@ -1,0 +1,32 @@
+# Dependencias imprescindibles
+PyQt6>=6.6
+Pillow>=10.0
+
+# Conversiones DOCX (lectura y escritura)
+python-docx>=1.1
+
+# Hojas de cálculo XLSX y datos YAML
+openpyxl>=3.1
+xlrd>=2.0
+olefile>=0.47
+pyxlsb>=1.0
+PyYAML>=6.0
+
+# Presentaciones PPTX y PPSX
+python-pptx>=0.6
+
+# Comprimido 7Z
+py7zr>=0.20
+
+# SVG a PDF
+svglib>=1.5
+reportlab>=4.0
+
+# Audio y vídeo (FFmpeg mediante PyAV)
+av>=14.0
+
+# Opcional: mejora la extraccion de texto de PDF (sin el se usa el lector de Qt)
+# pypdf>=4.0
+
+# Opcional: comprimidos ZST y TAR.ZST
+# zstandard>=0.22

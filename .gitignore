@@ -1,0 +1,12 @@
+# Compilacion y temporales
+build/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Herramientas empaquetadas (binarios grandes; viajan dentro del ejecutable)
+tools/*
+!tools/LEEME.txt
+!tools/LICENCIA-*.txt
+!tools/LICENCIA-*.rtf

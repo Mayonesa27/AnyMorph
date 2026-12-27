@@ -1,0 +1,16 @@
+HERRAMIENTAS QUE VIAJAN DENTRO DEL EJECUTABLE
+=============================================
+
+7-Zip (7z.exe y 7z.dll, versión 23.01, x64)
+  Se usa para RAR y para crear 7Z.
+  Licencia: GNU LGPL + restricción de unRAR. Ver LICENCIA-7-Zip.txt.
+  Origen: https://www.7-zip.org/
+
+Pandoc (pandoc.exe, versión 3.14)
+  Se usa para LaTeX a DOCX, texto, Markdown o HTML.
+  Licencia: GNU GPL. Ver LICENCIA-Pandoc-GPL.rtf y LICENCIA-Pandoc.txt.
+  Origen: https://pandoc.org/
+
+El ZIP del código no lleva los programas, solo sus licencias. Para ejecutar el
+código con Python y usar RAR o LaTeX, copia 7z.exe, 7z.dll y pandoc.exe en esta
+carpeta. Para pandoc.exe también vale pandoc.exe.zip con el ejecutable dentro.
