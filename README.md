@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="AnyMorph" width="140">
+
 # AnyMorph
 
 **Convierte archivos sin salir de tu PC.**
